@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akiry Group — Teamwork | Innovation | Growth</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    /* =============================================
+       AKIRY GROUP — WEBSITE
+       Berdiri: 3 Maret 2026
+       Edit bebas sesuai kebutuhan!
+    ============================================= */
+
+    /* === FONT === */
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+
+    /* === VARIABEL WARNA — ubah di sini untuk ganti tema === */
+    :root {
+      --dark-bg:       #0a0f1e;   /* background utama gelap */
+      --dark-surface:  #0d1628;   /* surface card gelap */
+      --dark-border:   #1a2540;   /* border gelap */
+      --blue-main:     #1565C0;   /* biru utama tombol */
+      --blue-light:    #378ADD;   /* biru terang aksen */
+      --blue-pale:     #5baef5;   /* biru muda teks */
+      --text-muted:    #8fa3c0;   /* teks abu-abu */
+      --white:         #ffffff;
+      --light-bg:      #f5f7fa;   /* background section terang */
+      --light-surface: #ffffff;
+      --light-border:  #e2e8f0;
+      --text-dark:     #0f172a;
+      --text-secondary:#475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--light-bg);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* =============================================
+       NAVIGASI
+       Ganti logo: ubah src="" di tag <img> di bawah
+       Ganti menu: ubah teks di <a> dalam .nav-links
+    ============================================= */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: var(--dark-bg);
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-img { width: 36px; height: 36px; object-fit: contain; }
+    .logo-text { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: 2px; }
+    .logo-text span { color: var(--blue-light); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 13px; padding: 8px 20px; font-weight: 500; cursor: pointer;
+      background: var(--blue-main); color: var(--white);
+      border: none; border-radius: 8px; transition: background 0.15s;
+    }
+    .nav-cta:hover { background: #1976D2; }
+
+    /* =============================================
+       HERO SECTION
+       Ganti headline: ubah teks di <h1>
+       Ganti deskripsi: ubah teks di <p class="hero-desc">
+       Ganti logo: ubah src="" di .hero-logo
+    ============================================= */
+    .hero {
+      background: var(--dark-bg);
+      padding: 6rem 2.5rem 5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(30,80,160,0.07) 0px, rgba(30,80,160,0.07) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(0deg, rgba(30,80,160,0.07) 0px, rgba(30,80,160,0.07) 1px, transparent 1px, transparent 60px);
+    }
+    .hero-glow {
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 300px; pointer-events: none;
+      background: radial-gradient(ellipse, rgba(21,101,192,0.18) 0%, transparent 70%);
+    }
+    .hero-logo {
+      width: 100px; height: 100px; object-fit: contain;
+      margin: 0 auto 1.5rem; display: block;
+      position: relative; z-index: 1;
+    }
+    .hero-founded {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--blue-pale); letter-spacing: 1.2px; text-transform: uppercase;
+      background: rgba(21,101,192,0.12); border: 0.5px solid rgba(91,174,245,0.25);
+      padding: 5px 16px; border-radius: 999px; margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .hero-tagline {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 1.75rem; position: relative; z-index: 1;
+    }
+    .tag-pill {
+      font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px; border: 0.5px solid;
+    }
+    .tag-blue { background: rgba(21,101,192,0.15); color: var(--blue-pale); border-color: rgba(91,174,245,0.3); }
+    .tag-gray { background: rgba(255,255,255,0.05); color: var(--text-muted); border-color: rgba(255,255,255,0.1); }
+
+    .hero h1 {
+      font-size: 46px; font-weight: 700; line-height: 1.1;
+      letter-spacing: -1.5px; color: var(--white);
+      max-width: 620px; margin: 0 auto 1.25rem;
+      position: relative; z-index: 1;
+    }
+    .hero h1 em { font-style: normal; color: var(--blue-light); }
+    .hero-desc {
+      font-size: 15px; color: var(--text-muted); max-width: 480px;
+      margin: 0 auto 2.5rem; line-height: 1.8;
+      position: relative; z-index: 1;
+    }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; position: relative; z-index: 1; }
+    .btn-primary {
+      padding: 12px 28px; font-size: 14px; font-weight: 500; cursor: pointer;
+      background: var(--blue-main); color: var(--white);
+      border: none; border-radius: 8px; transition: background 0.15s;
+      font-family: 'Syne', sans-serif; letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { background: #1976D2; }
+    .btn-ghost {
+      padding: 12px 28px; font-size: 14px; cursor: pointer;
+      background: transparent; color: var(--text-muted);
+      border: 0.5px solid rgba(255,255,255,0.15);
+      border-radius: 8px; transition: border-color 0.15s, color 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+    /* =============================================
+       STATISTIK
+       Ganti angka dan label di masing-masing .stat-item
+    ============================================= */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--dark-surface);
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .stat-item {
+      padding: 2rem 1rem; text-align: center;
+      border-right: 0.5px solid var(--dark-border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .stat-num span { color: var(--blue-light); }
+    .stat-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+    /* =============================================
+       DIVISI BISNIS
+       Tambah/hapus .div-card untuk tambah/kurangi divisi
+       Ganti nama, deskripsi, warna ikon sesuai divisi
+    ============================================= */
+    .section { padding: 4rem 2.5rem; }
+    .section-light { background: var(--light-surface); }
+    .section-alt { background: var(--light-bg); }
+
+    .section-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem; }
+    .eyebrow-line { width: 24px; height: 2px; background: var(--blue-main); border-radius: 2px; }
+    .eyebrow-text { font-size: 11px; font-weight: 500; color: var(--blue-main); letter-spacing: 2px; text-transform: uppercase; }
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-dark); }
+    .section-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 2.5rem; line-height: 1.8; max-width: 600px; }
+
+    .divisions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .div-card {
+      border: 1px solid var(--light-border); border-radius: 12px;
+      padding: 1.5rem; background: var(--light-surface);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .div-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 4px 24px rgba(55,138,221,0.1);
+      transform: translateY(-2px);
+    }
+    .div-card.dashed { border-style: dashed; border-color: #cbd5e1; }
+    .div-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+    }
+    .div-icon i { font-size: 24px; }
+    .div-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text-dark); }
+    .div-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .div-badge {
+      display: inline-block; margin-top: 12px;
+      font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* =============================================
+       SECTION TENTANG / VISI
+       Ganti teks visi dan daftar keunggulan
+    ============================================= */
+    .about-dark { background: var(--dark-bg); padding: 4rem 2.5rem; border-top: 1px solid var(--dark-border); border-bottom: 1px solid var(--dark-border); }
+    .about-dark .section-title { color: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .about-vis {
+      background: var(--dark-surface); border: 0.5px solid var(--dark-border);
+      border-radius: 16px; padding: 2rem;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .about-vis-logo { width: 64px; height: 64px; object-fit: contain; }
+    .about-vis h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .about-vis p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+    .about-vis-divider { height: 0.5px; background: var(--dark-border); }
+    .about-vis-row { display: flex; justify-content: space-around; }
+    .about-vis-stat { text-align: center; }
+    .about-vis-stat .n { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; color: var(--blue-light); }
+    .about-vis-stat .l { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .about-text .eyebrow-line { background: var(--blue-light); }
+    .about-text .eyebrow-text { color: var(--blue-pale); }
+    .about-text h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+    .about-text p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-muted); }
+    .check-list li i { font-size: 16px; color: #22c55e; margin-top: 1px; flex-shrink: 0; }
+
+    /* =============================================
+       KOLABORASI & PELUANG
+       Ganti judul, deskripsi, dan link tombol setiap kartu
+    ============================================= */
+    .collab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .collab-card {
+      border: 1px solid var(--light-border); border-radius: 12px;
+      padding: 1.75rem; background: var(--light-surface);
+      transition: border-color 0.2s;
+    }
+    .collab-card:hover { border-color: var(--blue-main); }
+    .collab-card.featured { border-color: var(--blue-main); background: #f0f7ff; }
+    .collab-card .card-icon { font-size: 32px; margin-bottom: 1rem; display: block; color: var(--blue-main); }
+    .collab-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--text-dark); }
+    .collab-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+    .btn-sm {
+      display: inline-block; font-size: 12px; font-weight: 500; cursor: pointer;
+      padding: 7px 18px; background: var(--blue-main); color: var(--white);
+      border: none; border-radius: 7px; text-decoration: none;
+      font-family: 'Syne', sans-serif; letter-spacing: 0.3px;
+      transition: background 0.15s;
+    }
+    .btn-sm:hover { background: #1976D2; }
+
+    /* =============================================
+       NILAI / PILAR
+       Ganti nomor, nama, dan deskripsi setiap value card
+    ============================================= */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .value-card {
+      background: var(--light-surface); border: 1px solid var(--light-border);
+      border-radius: 12px; padding: 2rem 1.5rem; text-align: center;
+    }
+    .value-num { font-size: 11px; font-weight: 600; color: var(--blue-main); letter-spacing: 1.5px; margin-bottom: 1rem; text-transform: uppercase; }
+    .value-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+    .value-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* =============================================
+       SECTION FOUNDERS / TIM
+       Ganti foto: ubah src="" di .team-card-photo
+       Ganti nama, ID, Instagram, Telepon di .team-card-body
+    ============================================= */
+    .team-dark { background: var(--dark-bg); padding: 4rem 2.5rem; border-top: 1px solid var(--dark-border); }
+    .team-dark .section-title { color: var(--white); }
+    .team-dark .eyebrow-line { background: var(--blue-light); }
+    .team-dark .eyebrow-text { color: var(--blue-pale); }
+
+    .team-row-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 560px; margin: 0 auto 16px; }
+    .team-row-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .team-card {
+      background: var(--dark-surface); border: 0.5px solid var(--dark-border);
+      border-radius: 12px; overflow: hidden;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .team-card:hover { border-color: var(--blue-light); transform: translateY(-2px); }
+    .team-card-photo {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top;
+      display: block; background: #111827;
+    }
+    .team-card-body { padding: 1rem 1rem 1.25rem; }
+    .team-id-badge {
+      display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      background: rgba(21,101,192,0.2); color: var(--blue-pale);
+      border: 0.5px solid rgba(91,174,245,0.25);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .team-card h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+    .team-card .role { font-size: 11px; color: var(--blue-light); font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; }
+    .team-info { display: flex; flex-direction: column; gap: 5px; }
+    .team-info-row { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-muted); }
+    .team-info-row i { font-size: 13px; color: #4a6fa5; flex-shrink: 0; }
+
+    /* =============================================
+       CTA SECTION
+       Ganti headline, deskripsi, dan teks tombol
+    ============================================= */
+    .cta-wrap { padding: 2.5rem; background: var(--light-bg); }
+    .cta-box {
+      background: var(--dark-bg); border: 0.5px solid var(--dark-border);
+      border-radius: 16px; padding: 3.5rem 2.5rem; text-align: center;
+    }
+    .cta-logo { width: 60px; height: 60px; object-fit: contain; margin: 0 auto 1.5rem; display: block; }
+    .cta-box h2 { font-size: 30px; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; }
+    .cta-box p { font-size: 15px; color: var(--text-muted); margin-bottom: 2rem; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; }
+    .btn-white {
+      padding: 12px 30px; font-size: 14px; font-weight: 600; cursor: pointer;
+      background: var(--white); color: var(--dark-bg);
+      border: none; border-radius: 8px;
+      font-family: 'Syne', sans-serif; letter-spacing: 0.3px;
+      transition: opacity 0.15s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* =============================================
+       FOOTER
+       Ganti nama divisi, link, email, lokasi
+    ============================================= */
+    footer {
+      padding: 2.5rem 2.5rem 1.5rem;
+      background: var(--dark-bg);
+      border-top: 1px solid var(--dark-border);
+    }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-bottom: 2rem; }
+    .footer-brand .logo-wrap { margin-bottom: 12px; }
+    .footer-brand p { font-size: 13px; color: var(--text-muted); max-width: 220px; line-height: 1.7; }
+    .footer-links h4 { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; color: var(--blue-pale); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links ul li a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links ul li a:hover { color: var(--white); }
+    .footer-bottom { border-top: 0.5px solid var(--dark-border); padding-top: 1.25rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom span { font-size: 12px; color: #3a4f6a; }
+
+    /* =============================================
+       RESPONSIF — MOBILE
+       Tidak perlu diedit biasanya
+    ============================================= */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { padding: 4rem 1.25rem 3rem; }
+      .hero h1 { font-size: 30px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 3rem 1.25rem; }
+      .divisions-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .collab-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-row-top { grid-template-columns: 1fr; max-width: 300px; }
+      .team-row-bottom { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .about-dark { padding: 3rem 1.25rem; }
+      .team-dark { padding: 3rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVIGASI
+       Ganti menu dan logo sesuai kebutuhan
+  ============================================= -->
+  <nav>
+    <a class="logo-wrap" href="#">
+      <!-- GANTI LOGO: ubah src menjadi path logo kamu -->
+      <img class="logo-img" src="logo.png" alt="Akiry Group Logo" />
+      <span class="logo-text">AKIRY <span>GROUP</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#divisi">Divisi</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#founder">Founder</a>
+      <a href="#kolaborasi">Kolaborasi</a>
+    </div>
+    <!-- GANTI teks tombol atau href sesuai kebutuhan -->
+    <button class="nav-cta" onclick="document.getElementById('kolaborasi').scrollIntoView({behavior:'smooth'})">Hubungi Kami</button>
+  </nav>
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <!-- GANTI LOGO HERO -->
+    <img class="hero-logo" src="logo.png" alt="Akiry Group" />
+    <div class="hero-founded">
+      <i class="ti ti-calendar"></i>
+      Berdiri sejak 3 Maret 2026
+    </div>
+    <div class="hero-tagline">
+      <span class="tag-pill tag-blue">Teamwork</span>
+      <span class="tag-pill tag-gray">Innovation</span>
+      <span class="tag-pill tag-blue">Growth</span>
+    </div>
+    <!-- GANTI HEADLINE -->
+    <h1>Satu grup, <em>banyak industri</em>, satu visi besar</h1>
+    <!-- GANTI DESKRIPSI -->
+    <p class="hero-desc">Akiry Group adalah perusahaan holding Indonesia yang menaungi berbagai lini bisnis — dari esport, musik, hingga pertanian — dengan semangat inovasi dan kolaborasi.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('divisi').scrollIntoView({behavior:'smooth'})">Jelajahi Divisi Kami</button>
+      <button class="btn-ghost" onclick="document.getElementById('kolaborasi').scrollIntoView({behavior:'smooth'})">Ajukan Kolaborasi ↗</button>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <div class="stats">
+    <!-- GANTI angka dan label sesuai data aktual -->
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Co-Founder</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Divisi Bisnis</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Tahun Berdiri</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>∞</span></div>
+      <div class="stat-label">Peluang Terbuka</div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       DIVISI BISNIS
+       Tambah kartu baru dengan menyalin .div-card
+       Ubah ikon: ganti class "ti ti-XXX" (cari di tabler-icons.io)
+  ============================================= -->
+  <section class="section section-light" id="divisi">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Divisi Bisnis</span></div>
+    <h2 class="section-title">Portofolio bisnis kami</h2>
+    <p class="section-sub">Akiry Group berdiri sebagai holding company yang membangun dan mengelola berbagai anak usaha lintas industri. Setiap divisi beroperasi secara independen dengan kepemimpinan dan visi yang kuat.</p>
+
+    <div class="divisions-grid">
+
+      <!-- DIVISI 1: ESPORT -->
+      <div class="div-card">
+        <div class="div-icon" style="background:#E6F1FB;">
+          <i class="ti ti-device-gamepad-2" style="color:#185FA5;"></i>
+        </div>
+        <h3>Akiry Esport</h3>
+        <p>Tim kompetitif dan ekosistem gaming yang bersaing di turnamen nasional dan internasional.</p>
+        <span class="div-badge" style="background:#E6F1FB;color:#0C447C;">Gaming</span>
+      </div>
+
+      <!-- DIVISI 2: MUSIK -->
+      <div class="div-card">
+        <div class="div-icon" style="background:#EEEDFE;">
+          <i class="ti ti-music" style="color:#3C3489;"></i>
+        </div>
+        <h3>Akiry Music</h3>
+        <p>Label musik dan manajemen artis yang mendukung musisi lokal untuk go nasional dan global.</p>
+        <span class="div-badge" style="background:#EEEDFE;color:#26215C;">Musik</span>
+      </div>
+
+      <!-- DIVISI 3: PERTANIAN -->
+      <div class="div-card">
+        <div class="div-icon" style="background:#EAF3DE;">
+          <i class="ti ti-plant-2" style="color:#3B6D11;"></i>
+        </div>
+        <h3>Akiry Agro</h3>
+        <p>Bisnis pertanian modern berbasis teknologi untuk memaksimalkan hasil produksi dan distribusi pangan.</p>
+        <span class="div-badge" style="background:#EAF3DE;color:#173404;">Pertanian</span>
+      </div>
+
+      <!-- DIVISI 4: KREATIF -->
+      <div class="div-card">
+        <div class="div-icon" style="background:#FAEEDA;">
+          <i class="ti ti-palette" style="color:#633806;"></i>
+        </div>
+        <h3>Akiry Creative</h3>
+        <p>Agensi kreatif yang menghadirkan solusi desain, branding, konten, dan media digital.</p>
+        <span class="div-badge" style="background:#FAEEDA;color:#412402;">Kreatif</span>
+      </div>
+
+      <!-- DIVISI 5: TEKNOLOGI -->
+      <div class="div-card">
+        <div class="div-icon" style="background:#E1F5EE;">
+          <i class="ti ti-cpu" style="color:#085041;"></i>
+        </div>
+        <h3>Akiry Tech</h3>
+        <p>Pengembangan teknologi dan software untuk mendukung operasional seluruh divisi Akiry Group.</p>
+        <span class="div-badge" style="background:#E1F5EE;color:#04342C;">Teknologi</span>
+      </div>
+
+      <!-- DIVISI 6: COMING SOON — Ganti atau hapus jika sudah ada divisi baru -->
+      <div class="div-card dashed">
+        <div class="div-icon" style="background:#f1f5f9;">
+          <i class="ti ti-plus" style="color:#94a3b8;"></i>
+        </div>
+        <h3>Dan masih banyak lagi</h3>
+        <p>Akiry Group terus berkembang. Kami terbuka mendirikan divisi baru sesuai peluang pasar.</p>
+        <span class="div-badge" style="background:#f1f5f9;color:#64748b;">Coming Soon</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       TENTANG KAMI / VISI
+  ============================================= -->
+  <section class="about-dark" id="tentang">
+    <div class="about-grid">
+      <div class="about-vis">
+        <!-- GANTI LOGO -->
+        <img class="about-vis-logo" src="logo.png" alt="Akiry Group" />
+        <div>
+          <h4>Akiry Group</h4>
+          <!-- GANTI deskripsi singkat -->
+          <p>Holding company Indonesia yang berdiri 3 Maret 2026 dengan visi membangun ekosistem bisnis lintas industri yang kuat dan berkelanjutan.</p>
+        </div>
+        <div class="about-vis-divider"></div>
+        <div class="about-vis-row">
+          <div class="about-vis-stat"><div class="n">5</div><div class="l">Founder</div></div>
+          <div class="about-vis-stat"><div class="n">6+</div><div class="l">Divisi</div></div>
+          <div class="about-vis-stat"><div class="n">2026</div><div class="l">Est.</div></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-eyebrow" style="margin-bottom:0.75rem"><div class="eyebrow-line"></div><span class="eyebrow-text">Tentang Kami</span></div>
+        <!-- GANTI judul dan deskripsi -->
+        <h2>Lebih dari sekadar satu bisnis</h2>
+        <p>Akiry Group bukan perusahaan biasa. Kami adalah holding company yang membangun dan mengelola berbagai anak usaha di industri yang berbeda — semuanya terhubung dalam satu visi besar.</p>
+        <!-- GANTI daftar keunggulan -->
+        <ul class="check-list">
+          <li><i class="ti ti-check"></i> Perusahaan holding berdiri sendiri, bukan mitra pihak ketiga</li>
+          <li><i class="ti ti-check"></i> Memiliki dan mengelola banyak divisi bisnis independen</li>
+          <li><i class="ti ti-check"></i> Dipimpin oleh 5 founder berpengalaman</li>
+          <li><i class="ti ti-check"></i> Terbuka untuk kolaborasi dengan brand dan investor</li>
+          <li><i class="ti ti-check"></i> Berbasis di Indonesia, berorientasi global</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       KOLABORASI & PELUANG
+  ============================================= -->
+  <section class="section section-alt" id="kolaborasi">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Kolaborasi & Peluang</span></div>
+    <h2 class="section-title">Bergabung dalam ekosistem Akiry</h2>
+    <p class="section-sub">Kami percaya pertumbuhan terbaik terjadi ketika dua kekuatan bersatu. Akiry Group membuka peluang kolaborasi bagi brand, investor, dan talenta terbaik.</p>
+
+    <div class="collab-grid">
+      <!-- GANTI judul, deskripsi, dan link href setiap kartu -->
+      <div class="collab-card featured">
+        <i class="ti ti-handshake card-icon"></i>
+        <h3>Kolaborasi Brand</h3>
+        <p>Brand ingin berkembang bersama Akiry? Kami terbuka untuk kerja sama co-branding, sponsorship, dan kemitraan strategis lintas divisi bisnis kami.</p>
+        <a href="mailto:hello@akirygroup.id" class="btn-sm">Ajukan Kolaborasi ↗</a>
+      </div>
+      <div class="collab-card">
+        <i class="ti ti-briefcase card-icon"></i>
+        <h3>Peluang Karir</h3>
+        <p>Kami selalu mencari talenta terbaik yang ingin berkontribusi dan tumbuh bersama ekosistem Akiry Group di berbagai bidang dan divisi.</p>
+        <a href="mailto:hello@akirygroup.id" class="btn-sm">Lihat Posisi ↗</a>
+      </div>
+      <div class="collab-card">
+        <i class="ti ti-chart-arrows card-icon"></i>
+        <h3>Investasi & Ekspansi</h3>
+        <p>Tertarik berinvestasi atau membuka divisi baru bersama Akiry? Kami terbuka untuk diskusi pengembangan bisnis yang saling menguntungkan.</p>
+        <a href="mailto:hello@akirygroup.id" class="btn-sm">Diskusi Sekarang ↗</a>
+      </div>
+      <div class="collab-card">
+        <i class="ti ti-users card-icon"></i>
+        <h3>Komunitas & Jaringan</h3>
+        <p>Bergabunglah dalam jaringan komunitas Akiry Group dan terhubung dengan para pelaku bisnis, kreator, dan profesional dari berbagai industri.</p>
+        <a href="mailto:hello@akirygroup.id" class="btn-sm">Bergabung ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       NILAI / PILAR
+  ============================================= -->
+  <section class="section section-light">
+    <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Nilai Kami</span></div>
+    <h2 class="section-title">Tiga pilar Akiry Group</h2>
+    <div class="values-grid">
+      <!-- GANTI nomor, nama, deskripsi setiap pilar -->
+      <div class="value-card">
+        <div class="value-num">01 — Teamwork</div>
+        <h3>Kolaborasi</h3>
+        <p>Lima founder, satu visi. Kami percaya kekuatan sejati lahir dari kerja tim yang solid dan saling mendukung.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02 — Innovation</div>
+        <h3>Inovasi</h3>
+        <p>Setiap divisi didorong untuk selalu berpikir kreatif dan menghadirkan pendekatan baru dalam industrinya.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03 — Growth</div>
+        <h3>Pertumbuhan</h3>
+        <p>Kami tumbuh bersama — sebagai perusahaan, tim, maupun bersama mitra dan komunitas kami.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOUNDERS
+       GANTI foto: ubah src di setiap .team-card-photo
+       GANTI nama, ID, Instagram, Telepon
+  ============================================= -->
+  <section class="team-dark" id="founder">
+    <div class="section-eyebrow" style="margin-bottom:0.75rem"><div class="eyebrow-line"></div><span class="eyebrow-text">Para Founder</span></div>
+    <h2 class="section-title" style="margin-bottom:2rem;">Lima pendiri Akiry Group</h2>
+
+    <!-- Baris atas: 2 founder -->
+    <div class="team-row-top">
+      <div class="team-card">
+        <!-- GANTI src dengan foto Fajar -->
+        <img class="team-card-photo" src="foto-fajar.png" alt="Fajar Erlangga" />
+        <div class="team-card-body">
+          <div class="team-id-badge">ID No. 01</div>
+          <h3>Fajar Erlangga</h3>
+          <div class="role">Founder</div>
+          <div class="team-info">
+            <div class="team-info-row"><i class="ti ti-brand-instagram"></i>@Fjrlngga_</div>
+            <div class="team-info-row"><i class="ti ti-phone"></i>+628-2164-2356-94</div>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <!-- GANTI src dengan foto Kelvin -->
+        <img class="team-card-photo" src="foto-kelvin.png" alt="Kelvin Aristama" />
+        <div class="team-card-body">
+          <div class="team-id-badge">ID No. 02</div>
+          <h3>Kelvin Aristama</h3>
+          <div class="role">Founder</div>
+          <div class="team-info">
+            <div class="team-info-row"><i class="ti ti-brand-instagram"></i>@kelvinaristama_</div>
+            <div class="team-info-row"><i class="ti ti-phone"></i>+628-5838-0984-92</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Baris bawah: 3 founder -->
+    <div class="team-row-bottom">
+      <div class="team-card">
+        <!-- GANTI src dengan foto Sutrimo -->
+        <img class="team-card-photo" src="foto-sutrimo.png" alt="Sutrimo Adi Santoso" />
+        <div class="team-card-body">
+          <div class="team-id-badge">ID No. 03</div>
+          <h3>Sutrimo Adi Santoso</h3>
+          <div class="role">Founder</div>
+          <div class="team-info">
+            <div class="team-info-row"><i class="ti ti-brand-instagram"></i>@Strmoadi_</div>
+            <div class="team-info-row"><i class="ti ti-phone"></i>+628-5669-8400-91</div>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <!-- GANTI src dengan foto Revis -->
+        <img class="team-card-photo" src="foto-revis.png" alt="Revis Mahendra" />
+        <div class="team-card-body">
+          <div class="team-id-badge">ID No. 04</div>
+          <h3>Revis Mahendra</h3>
+          <div class="role">Founder</div>
+          <div class="team-info">
+            <div class="team-info-row"><i class="ti ti-brand-instagram"></i>@revismahendra</div>
+            <div class="team-info-row"><i class="ti ti-phone"></i>+628-1952-8615-90</div>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <!-- GANTI src dengan foto Yoga -->
+        <img class="team-card-photo" src="foto-yoga.png" alt="Yoga Kaharudin Bahri" />
+        <div class="team-card-body">
+          <div class="team-id-badge">ID No. 05</div>
+          <h3>Yoga Kaharudin Bahri</h3>
+          <div class="role">Founder</div>
+          <div class="team-info">
+            <div class="team-info-row"><i class="ti ti-brand-instagram"></i>@Khbhrrr</div>
+            <div class="team-info-row"><i class="ti ti-phone"></i>+628-5839-8535-13</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CTA
+       GANTI headline, deskripsi, dan teks tombol
+  ============================================= -->
+  <div class="cta-wrap">
+    <div class="cta-box">
+      <img class="cta-logo" src="logo.png" alt="Akiry Group" />
+      <h2>Mari tumbuh bersama Akiry Group</h2>
+      <p>Punya ide kolaborasi, ingin bergabung, atau sekadar ingin kenal lebih jauh? Pintu kami selalu terbuka.</p>
+      <div class="cta-btns">
+        <!-- GANTI href dengan email atau link kontak -->
+        <a href="mailto:hello@akirygroup.id" class="btn-white">Hubungi Kami ↗</a>
+        <button class="btn-ghost" onclick="document.getElementById('divisi').scrollIntoView({behavior:'smooth'})">Lihat Semua Divisi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       FOOTER
+       GANTI email, Instagram, dan lokasi
+  ============================================= -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo-wrap" href="#">
+          <img class="logo-img" src="logo.png" alt="Akiry Group" />
+          <span class="logo-text">AKIRY <span>GROUP</span></span>
+        </a>
+        <p>Holding company Indonesia yang membangun ekosistem bisnis lintas industri. Est. 3 Maret 2026.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Divisi</h4>
+        <ul>
+          <!-- GANTI atau tambah divisi -->
+          <li><a href="#">Akiry Esport</a></li>
+          <li><a href="#">Akiry Music</a></li>
+          <li><a href="#">Akiry Agro</a></li>
+          <li><a href="#">Akiry Creative</a></li>
+          <li><a href="#">Akiry Tech</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#founder">Para Founder</a></li>
+          <li><a href="#kolaborasi">Karir</a></li>
+          <li><a href="#">Berita</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Kontak</h4>
+        <ul>
+          <!-- GANTI dengan kontak resmi Akiry Group -->
+          <li><a href="mailto:hello@akirygroup.id">hello@akirygroup.id</a></li>
+          <li><a href="#">Instagram @AkiryGroup</a></li>
+          <li><a href="#">Indonesia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Akiry Group. Hak cipta dilindungi. Est. 3 Maret 2026.</span>
+      <span>Teamwork · Innovation · Growth</span>
+    </div>
+  </footer>
+
+</body>
+</html>
